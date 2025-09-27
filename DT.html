@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop Điện Thoại — Danh mục</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#e6f0ff;--card:#ffffff;--accent:#1d4ed8;--muted:#475569;--glass: rgba(255,255,255,0.6);--success:#10b981;--danger:#ef4444;}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:linear-gradient(to bottom,#1d4ed8, #ffffff);color:#0f172a;min-height:100vh;font-weight:600}
+    .container{max-width:1200px;margin:32px auto;padding:20px}
+
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px;justify-content:space-between;}
+    .header-left{display:flex;align-items:center;gap:16px;}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:#e0e7ff}
+
+    /* Giỏ hàng icon */
+    .cart-icon{position:relative;cursor:pointer;padding:10px;border-radius:8px;background:var(--glass);}
+    .cart-count{position:absolute;top:-5px;right:-5px;background:var(--danger);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+
+    .search-row{display:flex;gap:12px;margin:18px 0}
+    .search{flex:1;background:var(--glass);border:1px solid rgba(255,255,255,0.2);padding:10px 12px;border-radius:10px;color:inherit}
+    .filter{background:transparent;border:1px solid rgba(255,255,255,0.2);padding:10px 12px;border-radius:10px;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+    .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,0.15);border:1px solid rgba(0,0,0,0.06);display:flex;flex-direction:column;cursor:pointer;transition:transform 0.2s, box-shadow 0.2s;}
+    .card:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+    .thumb{height:180px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f0f9ff}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .card h3{margin:12px 0 6px;font-size:16px;font-weight:700}
+    .price{color:var(--accent);font-weight:800}
+    .specs{color:var(--muted);font-size:13px;margin:8px 0 12px}
+
+    .actions{margin-top:auto;display:flex;gap:8px}
+    .btn{flex:1;padding:10px;border-radius:8px;border:0;cursor:pointer;font-weight:700;transition:all 0.2s;}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#4f46e5);color:white}
+    .btn-primary:hover{background:linear-gradient(90deg,#4f46e5,var(--accent));}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.2);color:#0f172a}
+    .btn-ghost:hover{background:rgba(0,0,0,0.05);}
+    .btn-success{background:var(--success);color:white;}
+    .btn-success:hover{background:#0da271;}
+
+    footer{margin-top:26px;color:var(--muted);text-align:center}
+
+    /* modal chung */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:100}
+    .modal.open{display:flex}
+    .modal-card{max-width:900px;width:100%;background:#fff;border-radius:12px;padding:18px;position:relative;color:#0f172a}
+    .close{position:absolute;right:12px;top:12px;background:#eee;border:0;color:#0f172a;font-size:20px;cursor:pointer;font-weight:700;border-radius:6px;padding:2px 6px}
+    .nav-left,.nav-right{position:absolute;top:50%;transform:translateY(-50%);background:#eee;border:0;font-size:28px;color:#0f172a;cursor:pointer;font-weight:700;border-radius:6px;padding:2px 6px}
+    .nav-left{left:6%}
+    .nav-right{right:6%}
+    .modal-img{height:480px;border-radius:8px;overflow:hidden;background:#000}
+    .modal-img img{width:100%;height:100%;object-fit:contain;display:block}
+
+    /* modal chi tiết nhỏ */
+    #detailModal .modal-card{max-width:500px}
+    #detailModal ul{margin:0;padding-left:20px}
+    #detailModal li{margin-bottom:6px}
+
+    /* Trang chi tiết sản phẩm */
+    .product-page{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:1000;overflow-y:auto;}
+    .product-page.open{display:block;}
+    .product-header{display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(to bottom,#1d4ed8, #ffffff);color:white;}
+    .product-content{max-width:1000px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+    .product-gallery{display:flex;flex-direction:column;gap:20px;}
+    .product-main-img{width:100%;border-radius:12px;overflow:hidden;}
+    .product-main-img img{width:100%;height:400px;object-fit:contain;display:block;}
+    .product-thumbnails{display:flex;gap:10px;justify-content:center;}
+    .product-thumb{width:80px;height:80px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;}
+    .product-thumb.active{border-color:var(--accent);}
+    .product-thumb img{width:100%;height:100%;object-fit:cover;}
+    .product-info h2{margin-top:0;font-size:28px;}
+    .product-price{font-size:24px;color:var(--accent);font-weight:800;margin:10px 0;}
+    .product-specs{margin:20px 0;}
+    .product-specs ul{padding-left:20px;}
+    .product-specs li{margin-bottom:8px;}
+    .back-btn{background:var(--accent);color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700;margin-top:20px;}
+    @media (max-width:768px){.product-content{grid-template-columns:1fr;gap:20px;}}
+    @media (max-width:640px){.modal-img{height:320px}.thumb{height:150px}}
+
+    /* Modal giỏ hàng */
+    #cartModal .modal-card{max-width:600px;max-height:80vh;overflow-y:auto;}
+    .cart-item{display:flex;align-items:center;gap:15px;padding:15px;border-bottom:1px solid #eee;}
+    .cart-item-img{width:60px;height:60px;border-radius:8px;overflow:hidden;}
+    .cart-item-img img{width:100%;height:100%;object-fit:cover;}
+    .cart-item-info{flex:1;}
+    .cart-item-name{font-weight:700;margin:0 0 5px 0;}
+    .cart-item-price{color:var(--accent);font-weight:700;}
+    .cart-item-controls{display:flex;align-items:center;gap:10px;}
+    .quantity-btn{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+    .quantity{font-weight:700;min-width:30px;text-align:center;}
+    .remove-btn{background:var(--danger);color:white;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-size:12px;}
+    .cart-total{padding:15px;text-align:right;font-size:18px;font-weight:700;border-top:2px solid #eee;}
+    .cart-empty{padding:40px;text-align:center;color:var(--muted);}
+    .checkout-btn{width:100%;padding:15px;background:var(--success);color:white;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:15px;}
+    .checkout-btn:hover{background:#0da271;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <div class="logo">DT</div>
+        <div>
+          <h1>Shop Điện Thoại — Bộ sưu tập</h1>
+          <p class="lead">Danh sách điện thoại mới nhất với ảnh, thông số và gallery.</p>
+        </div>
+      </div>
+      <div class="cart-icon" onclick="openCart()">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </header>
+
+    <div class="search-row">
+      <input id="q" class="search" placeholder="Tìm điện thoại... (ví dụ: iPhone, Samsung, giá...)" />
+      <select id="filter" class="filter">
+        <option value="">Tất cả</option>
+        <option value="apple">Apple</option>
+        <option value="samsung">Samsung</option>
+      </select>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <footer>&copy; 2025 Shop Điện Thoại • Thay ảnh bằng link của bạn để cập nhật gallery</footer>
+  </div>
+
+  <!-- Modal lightbox ảnh -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <button id="close" class="close">✕</button>
+      <button id="prev" class="nav-left">◀</button>
+      <button id="next" class="nav-right">▶</button>
+      <div class="modal-img"><img id="modal-image" src="" alt="Ảnh điện thoại lớn"/></div>
+      <div style="margin-top:12px;color:#333"><strong id="modal-title"></strong> — <span id="modal-price"></span></div>
+    </div>
+  </div>
+
+  <!-- Modal chi tiết -->
+  <div id="detailModal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <button onclick="closeDetails()" class="close">✕</button>
+      <div class="thumb" style="margin-bottom:12px"><img id="detailImg" src="" alt="Chi tiết điện thoại"/></div>
+      <h2 id="detailTitle"></h2>
+      <p><strong>Giá:</strong> <span id="detailPrice"></span></p>
+      <p><strong>Thông số:</strong></p>
+      <ul id="detailSpecs"></ul>
+    </div>
+  </div>
+
+  <!-- Modal giỏ hàng -->
+  <div id="cartModal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <button onclick="closeCart()" class="close">✕</button>
+      <h2>Giỏ hàng của bạn</h2>
+      <div id="cartItems" class="cart-items">
+        <!-- Nội dung giỏ hàng sẽ được thêm bằng JavaScript -->
+      </div>
+      <div class="cart-total">
+        Tổng cộng: <span id="cartTotal">0₫</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Thanh toán</button>
+    </div>
+  </div>
+
+  <!-- Trang chi tiết sản phẩm -->
+  <div id="productPage" class="product-page">
+    <div class="product-header">
+      <button onclick="closeProductPage()" class="back-btn">← Quay lại danh sách</button>
+      <h1 id="productPageTitle">Chi tiết sản phẩm</h1>
+    </div>
+    <div class="product-content">
+      <div class="product-gallery">
+        <div class="product-main-img">
+          <img id="productMainImg" src="" alt="Ảnh chính sản phẩm"/>
+        </div>
+        <div class="product-thumbnails" id="productThumbnails">
+          <!-- Thumbnails sẽ được thêm bằng JavaScript -->
+        </div>
+      </div>
+      <div class="product-info">
+        <h2 id="productName"></h2>
+        <div class="product-price" id="productPrice"></div>
+        <div class="product-specs">
+          <h3>Thông số kỹ thuật</h3>
+          <ul id="productSpecsList">
+            <!-- Thông số sẽ được thêm bằng JavaScript -->
+          </ul>
+        </div>
+        <button onclick="addToCartFromPage()" class="btn btn-success" style="width:100%;padding:15px;font-size:16px;">Thêm vào giỏ hàng</button>
+        <button onclick="closeProductPage()" class="back-btn">← Quay lại danh sách</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const phones = [
+      {id:1, brand:'Apple', name:'iPhone 15 Pro', price:'23.990.000₫', img:['https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-15-pro-1.jpg'], specs:['Màn 6.1" OLED','Chip A17','RAM 8GB','Camera 48MP']},
+      {id:2, brand:'Samsung', name:'Galaxy S24 Ultra', price:'26.500.000₫', img:['https://i5.walmartimages.com/seo/SAMSUNG-Galaxy-S24-Ultra-Cell-Phone-512GB-AI-Smartphone-Unlocked-Android-200MP-100x-Zoom-Cameras-Long-Battery-Life-S-Pen-US-Version-2024-Titanium-Bla_4b294ed3-f72a-4721-b884-f741247eb0d5.c5106c4c0db9375f3500bb685f04d695.jpeg'], specs:['Màn 6.8" LTPO','Chip Snapdragon 8','RAM 12GB','Camera 200MP']},
+      {id:3, brand:'Apple', name:'iPhone 14 Pro Max', price:'20.990.000₫', img:['https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-14-pro-max-1.jpg'], specs:['Màn 6.7" OLED','Chip A16','RAM 6GB','Camera 48MP']},
+      {id:4, brand:'Samsung', name:'Galaxy Z Fold 5', price:'38.900.000₫', img:['https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6548/6548846_sd.jpg'], specs:['Màn gập 7.6" AMOLED','Snapdragon 8 Gen 2','RAM 12GB','Camera 50MP']},
+      {id:5, brand:'Apple', name:'iPhone 13', price:'15.500.000₫', img:['https://static.digitecgalaxus.ch/Files/5/9/5/1/2/7/3/9/iPhone_13_Pro_Max_Green_PDP_Image_Position-1A__WWEN.jpg'], specs:['Màn 6.1" OLED','Chip A15','RAM 4GB','Camera 12MP']},
+      {id:6, brand:'Samsung', name:'Galaxy S23', price:'18.000.000₫', img:['https://cdn.movertix.com/media/catalog/product/cache/image/1200x/s/a/samsung-galaxy-s23-5g-lavender-128gb-and-8gb-ram-sm-s911.jpg'], specs:['Màn 6.1" AMOLED','Snapdragon 8 Gen 2','RAM 8GB','Camera 50MP']},
+      {id:7, brand:'Apple', name:'iPhone SE (2022)', price:'10.900.000₫', img:['https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-se-2022-1.jpg'], specs:['Màn 4.7" Retina','Chip A15','RAM 4GB','Camera 12MP']},
+      {id:8, brand:'Samsung', name:'Galaxy A54', price:'8.500.000₫', img:['https://media.s-bol.com/wxYoAgJogGQX/n9mvD5/935x1200.jpg'], specs:['Màn 6.4" AMOLED','Exynos 1380','RAM 8GB','Camera 50MP']},
+      {id:9, brand:'Apple', name:'iPhone 12', price:'12.000.000₫', img:['https://ihubdanang.vn/uploads/product/3fvdprhcxt2zmqc-1736-ip-12-128gb-da-active-99-99-ll-a-19-990-000.jpg'], specs:['Màn 6.1" OLED','Chip A14','RAM 4GB','Camera 12MP']},
+      {id:10, brand:'Samsung', name:'Galaxy Note 20 Ultra', price:'22.000.000₫', img:['https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-note20-ultra-1.jpg'], specs:['Màn 6.9" AMOLED','Exynos 990','RAM 12GB','Camera 108MP']},
+      {id:11, brand:'Apple', name:'iPhone 11', price:'8.900.000₫', img:['https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-11-1.jpg'], specs:['Màn 6.1" LCD','Chip A13','RAM 4GB','Camera 12MP']},
+    ];
+
+    // Giỏ hàng
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let currentProductId = null;
+
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const filter = document.getElementById('filter');
+    const productPage = document.getElementById('productPage');
+    const cartModal = document.getElementById('cartModal');
+
+    function updateCartCount() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function addToCart(productId) {
+      const product = phones.find(p => p.id === productId);
+      if (!product) return;
+
+      const existingItem = cart.find(item => item.id === productId);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          img: product.img[0],
+          quantity: 1
+        });
+      }
+      
+      updateCartCount();
+      alert(`Đã thêm ${product.name} vào giỏ hàng!`);
+    }
+
+    function addToCartFromPage() {
+      if (currentProductId) {
+        addToCart(currentProductId);
+      }
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartCount();
+      renderCart();
+    }
+
+    function updateQuantity(productId, change) {
+      const item = cart.find(item => item.id === productId);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          removeFromCart(productId);
+        } else {
+          updateCartCount();
+          renderCart();
+        }
+      }
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="cart-empty">Giỏ hàng của bạn đang trống</div>';
+        cartTotal.textContent = '0₫';
+        return;
+      }
+
+      let total = 0;
+      cartItems.innerHTML = cart.map(item => {
+        const priceNumber = parseInt(item.price.replace(/\./g, '').replace('₫', ''));
+        total += priceNumber * item.quantity;
+        
+        return `
+          <div class="cart-item">
+            <div class="cart-item-img">
+              <img src="${item.img}" alt="${item.name}">
+            </div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">${item.price}</div>
+            </div>
+            <div class="cart-item-controls">
+              <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+              <span class="quantity">${item.quantity}</span>
+              <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+              <button class="remove-btn" onclick="removeFromCart(${item.id})">Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      cartTotal.textContent = total.toLocaleString('vi-VN') + '₫';
+    }
+
+    function openCart() {
+      renderCart();
+      cartModal.classList.add('open');
+    }
+
+    function closeCart() {
+      cartModal.classList.remove('open');
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Giỏ hàng của bạn đang trống!');
+        return;
+      }
+      
+      const total = cart.reduce((sum, item) => {
+        const priceNumber = parseInt(item.price.replace(/\./g, '').replace('₫', ''));
+        return sum + (priceNumber * item.quantity);
+      }, 0);
+      
+      alert(`Cảm ơn bạn đã mua hàng!\nTổng tiền: ${total.toLocaleString('vi-VN')}₫\nChúng tôi sẽ liên hệ với bạn sớm!`);
+      cart = [];
+      updateCartCount();
+      renderCart();
+      closeCart();
+    }
+
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb"><img loading="lazy" src="${p.img[0]}" alt="${p.name}"/></div>
+          <h3>${p.name}</h3>
+          <div class="price">${p.price}</div>
+          <div class="specs">${p.specs.join(' • ')}</div>
+          <div class="actions">
+            <button class="btn btn-primary" data-id="${p.id}">Xem ảnh</button>
+            <button class="btn btn-success" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+            <button class="btn btn-ghost" onclick="showDetails(${p.id})">Thêm</button>
+          </div>
+        `;
+        
+        card.addEventListener('click', (e) => {
+          if (!e.target.classList.contains('btn')) {
+            openProductPage(p.id);
+          }
+        });
+        
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.btn-primary').forEach(button => {
+        button.addEventListener('click', (e)=>{
+          const id = +button.dataset.id;
+          openModal(id);
+        })
+      })
+    }
+
+    // Tìm kiếm & lọc
+    function applyFilter(){
+      const term = q.value.trim().toLowerCase();
+      const f = filter.value;
+      let list = phones.filter(p => (!f || p.brand.toLowerCase().includes(f)));
+      if(term) list = list.filter(p => (p.name.toLowerCase().includes(term) || p.specs.join(' ').toLowerCase().includes(term) || p.brand.toLowerCase().includes(term)));
+      render(list);
+    }
+    q.addEventListener('input', applyFilter);
+    filter.addEventListener('change', applyFilter);
+
+    // Modal gallery ảnh
+    const modal = document.getElementById('modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalPrice = document.getElementById('modal-price');
+    const closeBtn = document.getElementById('close');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let current = {phone:null, idx:0};
+
+    function openModal(id){
+      const p = phones.find(x=>x.id===id);
+      if(!p) return;
+      current.phone = p; current.idx = 0;
+      modalImage.src = p.img[current.idx];
+      modalTitle.textContent = p.name;
+      modalPrice.textContent = p.price;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+    function showIndex(i){
+      if(!current.phone) return;
+      const len = current.phone.img.length;
+      current.idx = (i % len + len) % len;
+      modalImage.src = current.phone.img[current.idx];
+    }
+    prevBtn.addEventListener('click', ()=> showIndex(current.idx-1));
+    nextBtn.addEventListener('click', ()=> showIndex(current.idx+1));
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{
+      if(modal.classList.contains('open')){
+        if(e.key === 'Escape') closeModal();
+        if(e.key === 'ArrowLeft') showIndex(current.idx-1);
+        if(e.key === 'ArrowRight') showIndex(current.idx+1);
+      }
+    });
+
+    // Modal chi tiết
+    const detailModal = document.getElementById('detailModal');
+    const detailImg = document.getElementById('detailImg');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailPrice = document.getElementById('detailPrice');
+    const detailSpecs = document.getElementById('detailSpecs');
+    function showDetails(id){
+      const p = phones.find(x=>x.id===id);
+      if(!p) return;
+      detailImg.src = p.img[0];
+      detailTitle.textContent = p.name;
+      detailPrice.textContent = p.price;
+      detailSpecs.innerHTML = p.specs.map(s=>`<li>${s}</li>`).join('');
+      detailModal.classList.add('open');
+      detailModal.setAttribute('aria-hidden','false');
+    }
+    function closeDetails(){
+      detailModal.classList.remove('open');
+      detailModal.setAttribute('aria-hidden','true');
+    }
+    detailModal.addEventListener('click',(e)=>{if(e.target===detailModal) closeDetails();});
+
+    // Trang chi tiết sản phẩm
+    function openProductPage(id) {
+      currentProductId = id;
+      const p = phones.find(x => x.id === id);
+      if (!p) return;
+      
+      document.getElementById('productPageTitle').textContent = p.name;
+      document.getElementById('productName').textContent = p.name;
+      document.getElementById('productPrice').textContent = p.price;
+      
+      const mainImg = document.getElementById('productMainImg');
+      mainImg.src = p.img[0];
+      mainImg.alt = p.name;
+      
+      const thumbnailsContainer = document.getElementById('productThumbnails');
+      thumbnailsContainer.innerHTML = '';
+      
+      p.img.forEach((imgSrc, index) => {
+        const thumb = document.createElement('div');
+        thumb.className = `product-thumb ${index === 0 ? 'active' : ''}`;
+        thumb.innerHTML = `<img src="${imgSrc}" alt="${p.name} - Ảnh ${index + 1}">`;
+        thumb.addEventListener('click', () => {
+          document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+          mainImg.src = imgSrc;
+        });
+        thumbnailsContainer.appendChild(thumb);
+      });
+      
+      const specsList = document.getElementById('productSpecsList');
+      specsList.innerHTML = p.specs.map(spec => `<li>${spec}</li>`).join('');
+      
+      productPage.classList.add('open');
+    }
+
+    function closeProductPage() {
+      productPage.classList.remove('open');
+      currentProductId = null;
+    }
+
+    // initial render
+    render(phones);
+    updateCartCount();
+  </script>
+</body>
+</html>

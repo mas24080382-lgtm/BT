@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Group7 Mobile</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { background: #007bff; color: #fff; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+    header .left { display: flex; flex-direction: column; margin-left: 15px; }
+    header h1 { margin: 0; font-size: 34px; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+    header p { margin: 5px 0 0; font-size: 18px; font-style: italic; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+    header input { padding: 8px; width: 350px; margin-right: 20px; font-size: 16px; }
+
+    .container { display: flex; align-items: flex-start; }
+    nav { width: 200px; background: #f7f7f7; padding: 15px; text-align: left; margin-left: 10px; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav li { margin: 15px 0; font-size: 16px; position: relative; cursor: pointer; }
+    nav li:hover { background: #e0e0e0; color: #007bff; text-decoration: underline; }
+
+    .submenu { display: none; position: absolute; left: 100%; top: 0; background: #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px; z-index: 10; width: 800px; border-radius: 5px; }
+    nav li:hover .submenu { display: flex; justify-content: space-between; }
+    .column { flex: 1; margin-right: 20px; }
+    .column:last-child { margin-right: 0; }
+    .column h3 { font-size: 16px; margin-bottom: 10px; color: #333; }
+    .column ul { list-style: none; padding: 0; }
+    .column li { margin-bottom: 8px; font-size: 14px; }
+    .column li a { text-decoration: none; color: #555; }
+    .column li a:hover { color: #007bff; text-decoration: underline; }
+    .hot { color: red; font-weight: bold; }
+
+    main { flex: 1; padding: 15px; }
+    .banner { background: #eaf2ff; padding: 20px; text-align: center; border-radius: 5px; }
+    .banner img { max-width: 300px; margin: 10px auto; display:block; border-radius: 10px; }
+
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px; }
+    .product { border: 1px solid #ddd; border-radius: 5px; padding: 10px; text-align: center; }
+    .product img { width: 100%; }
+
+    .header-buttons { display: flex; gap: 10px; }
+    .cart-btn, .login-btn, .dt-btn { 
+      background: #3399ff; 
+      border: 1px solid #fff; 
+      border-radius: 5px; 
+      padding: 8px 12px; 
+      color: #fff; 
+      text-decoration: none; 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 5px; 
+      transition: background 0.3s, transform 0.2s;
+    }
+    .cart-btn:hover, .login-btn:hover, .dt-btn:hover { 
+      background: #4da8ff; 
+      text-decoration: none; 
+      transform: translateY(-2px);
+    }
+
+    .banner a {
+      display:inline-block;
+      margin-top:10px;
+      background:#007bff;
+      color:white;
+      padding:10px 15px;
+      border-radius:6px;
+      text-decoration:none;
+      font-weight:600;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .banner a:hover {
+      background:#0056b3;
+      transform:translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="left">
+    <h1>Group7 Mobile</h1>
+    <p>Uy tín - Chất lượng - Giá rẻ</p>
+  </div>
+  <input type="text" placeholder="Bạn muốn mua gì hôm nay?">
+  <div class="header-buttons">
+    <a href="#" class="cart-btn">
+      🛒 Giỏ hàng <span class="cart-count">0</span>
+    </a>
+    <a href="#" class="login-btn">
+      Đăng nhập 👤
+    </a>
+    <!-- Nút chuyển sang DT.html -->
+    <a href="DT.html" class="dt-btn">
+      📱 Xem điện thoại
+    </a>
+  </div>
+</header>
+
+<div class="container">
+  <nav>
+    <ul>
+      <li>
+        <a href="DT.html" style="text-decoration:none; color:inherit;">
+          📱 Điện thoại, Tablet
+        </a>
+        <div class="submenu">
+          <div class="column">
+            <h3>Hãng điện thoại</h3>
+            <ul>
+              <li><a href="DT.html">iPhone</a></li>
+              <li><a href="DT.html">Samsung</a></li>
+              <li><a href="DT.html">Xiaomi</a></li>
+              <li><a href="DT.html">OPPO</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <!-- Các menu khác -->
+      <li>💻 Laptop</li>
+      <li>🎧 Âm thanh</li>
+      <li>⌚ Đồng hồ</li>
+      <li>🏠 Đồ gia dụng</li>
+      <li>⚡ Phụ kiện</li>
+    </ul>
+  </nav>
+  <main>
+    <div class="banner">
+      <h2>Samsung Galaxy S25 FE</h2>
+      <p>Giá chỉ từ 15.69 triệu</p>
+      <!-- Thêm ảnh trên nút -->
+      <img src="https://fscl01.fonpit.de/devices/18/1918.png">
+      <!-- Nút trong banner -->
+      <a href="DT.html">📱 Mua ngay</a>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop Điện Thoại — Danh mục</title>
+  <style>
+    :root{--bg:#e6f0ff;--card:#ffffff;--accent:#1d4ed8;--muted:#475569;--glass: rgba(255,255,255,0.6);--success:#10b981;--danger:#ef4444;}
+    *{box-sizing:border-box}
+    body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(to bottom,#1d4ed8, #ffffff);color:#0f172a;min-height:100vh;font-weight:600}
+    .container{max-width:1200px;margin:32px auto;padding:20px}
+
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px;justify-content:space-between;}
+    .header-left{display:flex;align-items:center;gap:16px;}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:#e0e7ff}
+
+    /* Nút quay lại */
+    .back-home {
+      background:#1d4ed8;
+      color:white;
+      padding:10px 15px;
+      border-radius:8px;
+      font-weight:600;
+      text-decoration:none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .back-home:hover {
+      background:#2563eb;
+      transform:translateY(-2px);
+    }
+      <!-- Nút quay lại Trangdau.html -->
+      <a href="Trangdau.html" class="back-home">⬅ Trang chủ</a>
+
+      <div class="cart-icon">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </header>
+
+    <main>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>
